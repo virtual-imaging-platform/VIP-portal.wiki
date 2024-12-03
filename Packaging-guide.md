@@ -16,12 +16,9 @@ The following extras are optional, but are appreciated to facilitate troubleshoo
 Whenever possible, please provide an estimate of minimal computing resources required by a typical execution (CPU time, number of cores, RAM and disk usage).
 
 Your application must run within the following constraints:
-- Run in batch mode, i.e. without any user interaction
-- Run with a regular user, not root
-- Restricted filesystem environment: in a typical VIP runtime environment, most of the filesystem will be read-only, so your app must have limited filesystem writes:
-  - Explicitly specified output directories are the only ones guaranteed to be writable
-  - A few standard "temporary" directories (such as $TMPDIR, /tmp, /var/tmp) should be writable in most runtime environments.
-  - Contrary to a typical workstation, $HOME or $PWD may not be writable.
+- Run in batch mode, i.e. without any user interaction.
+- Run with a regular user, not root. Runtime environments may impose arbitrary UIDs, so your app and all its dependencies must be world-readable by any limited user within the container.
+- Run with restricted filesystem writes. Runtime environments impose limitations on filesystem writes, so you apps and all its dependencies must avoid requiring write access to arbitrary directories, and must provide configurable command-line flags for all their inputs and outputs. In a typical VIP runtime environment, only a few directories such as /tmp and explicitly configured outputs are writable, the rest of the filesystem may be read-only.
 - Restricted network environment: ideally, your app must run with no network at all. If network calls are really unavoidable, please provide a list of host:ports that your application is reaching, to allow traffic whitelisting.
 - For compiled applications, avoid using architecture-specific compilation flags (such as `gcc -march=...`), to favor compatibility with a large range of CPU models.
 
@@ -66,7 +63,7 @@ Other useful links:
 
 Below, a few practical examples are provided to show how to build and run a container image with Docker and Boutiques.
 
-The prerequisites to run these examples are `git`, `docker` and `python3`.
+The prerequisites to run these examples are `git`, `docker` and `python3`. To install Docker, follow the instructions at https://docs.docker.com/engine/install/.
 
 Preparation:
 ```
@@ -83,12 +80,12 @@ docker build . -t myname/example:v0.0.1
 # save docker image to a local compressed archive
 docker save myname/example:v0.0.1 | gzip > example-v0.0.1.tgz
 
-# test docker run with files within the container
-docker run -it --rm myname/example:v0.0.1 sh -c "python3 /home/vip/example.py --input1=test --input2=/dev/null --output=myoutput && cat myoutput"
+# test "docker run", with limited user and files I/O within the container
+docker run -it --rm --user=$(id -u):$(id -g) myname/example:v0.0.1 sh -c "python3 /app/example.py --input1=test --input2=/dev/null --output=/tmp/myoutput && cat /tmp/myoutput"
 
 # test docker run with input/output files on host
 echo "1234" >test_in.txt
-docker run -it --rm --workdir=/home/vip/workdir --volume=$PWD:/home/vip/workdir myname/example:v0.0.1 sh -c "python3 /home/vip/example.py --input1=test --input2=test_in.txt --output=test_out.txt"
+docker run -it --rm --user=$(id -u):$(id -g) --workdir=/some_random_workdir --volume=$PWD:/some_random_workdir myname/example:v0.0.1 sh -c "python3 /app/example.py --input1=test --input2=test_in.txt --output=test_out.txt"
 cat test_out.txt
 rm -f test_in.txt test_out.txt
 ```
@@ -113,7 +110,7 @@ echo '{"input1":"test","input2":"test_in.txt","outname":"test_out.txt"}' >invoca
 
 # use bosh exec to run a container image through Boutiques
 echo 1234 >test_in.txt
-bosh exec launch example.json invocation.json
+bosh exec --user launch example.json invocation.json
 cat test_out.txt
 rm -f test_in.txt test_out.txt
 ```
