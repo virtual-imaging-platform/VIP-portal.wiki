@@ -83,7 +83,7 @@ docker save myname/example:v0.0.1 | gzip > example-v0.0.1.tgz
 # test "docker run", with limited user and files I/O within the container
 docker run -it --rm --user=$(id -u):$(id -g) myname/example:v0.0.1 sh -c "python3 /app/example.py --input1=test --input2=/dev/null --output=/tmp/myoutput && cat /tmp/myoutput"
 
-# test docker run with input/output files on host
+# test "docker run" with input/output files on host
 echo "1234" >test_in.txt
 docker run -it --rm --user=$(id -u):$(id -g) --workdir=/some_random_workdir --volume=$PWD:/some_random_workdir myname/example:v0.0.1 sh -c "python3 /app/example.py --input1=test --input2=test_in.txt --output=test_out.txt"
 cat test_out.txt
@@ -97,18 +97,18 @@ python3 -m venv ~/venv
 source ~/venv/bin/activate
 pip install boutiques
 
-# use bosh validate to check a descriptor
+# use "bosh validate" to check a descriptor
 bosh validate example.json
 
-# bosh exec needs an invocation file to specify values for input parameters.
+# "bosh exec" needs an invocation file to specify values for input parameters.
 # When an app is executed through VIP, this is managed automatically, so you only need to provide the descriptor.
 # To test bosh exec on your machine, you must generate this extra file:
-# - either use bosh example to create an example invocation file:
+# - either use "bosh example" to create an example invocation file:
 bosh example example.json > invocation.json
 # - or just directly create your own:
 echo '{"input1":"test","input2":"test_in.txt","outname":"test_out.txt"}' >invocation.json
 
-# use bosh exec to run a container image through Boutiques
+# use "bosh exec" to run a container image through Boutiques
 echo 1234 >test_in.txt
 bosh exec --user launch example.json invocation.json
 cat test_out.txt
