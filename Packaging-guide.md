@@ -18,7 +18,7 @@ Whenever possible, please provide an estimate of minimal computing resources req
 Your application must run within the following constraints:
 - Run in batch mode, i.e. without any user interaction.
 - Run with a regular user, not root. Runtime environments may impose arbitrary UIDs, so your app and all its dependencies must be world-readable by any limited user within the container.
-- Run with restricted filesystem writes. Runtime environments impose limitations on filesystem writes, so you apps and all its dependencies must avoid requiring write access to arbitrary directories
+- Run with restricted filesystem writes. Runtime environments impose limitations on filesystem writes, so you apps and all its dependencies must avoid requiring write access to arbitrary directories.
 - Provide configurable command-line flags for all inputs and outputs, so that input/output directories can be decided at runtime. In a typical VIP runtime environment, only a few directories such as /tmp and explicitly configured outputs are writable, the rest of the filesystem may be read-only.
 - Restricted network environment: ideally, your app must run with no network at all. If network calls are really unavoidable, please provide a list of host:ports that your application is reaching, to allow traffic whitelisting.
 - For compiled applications, avoid using architecture-specific compilation flags (such as `gcc -march=...`), to favor compatibility with a large range of CPU models.
