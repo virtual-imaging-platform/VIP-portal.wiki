@@ -7,7 +7,7 @@
 - [Practical examples](https://github.com/virtual-imaging-platform/VIP-portal/wiki/Packaging-guide#practical-examples)
 </details>
 <details>
-<summary>[Boutiques descriptors - advanced](https://github.com/virtual-imaging-platform/VIP-portal/wiki/Boutiques-descriptors-%E2%80%90-advanced)</summary>
+<summary>[[Advanced boutiques descriptors]]</summary>
 
 </details>
 <details>
