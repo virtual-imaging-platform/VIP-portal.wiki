@@ -14,6 +14,14 @@ The audience is assumed to already have successfully written and used basic bout
 
 ## Outputs naming
 
-`"path-template"`
+When an app is suited to run multiple jobs within a single VIP execution workflow, for instance through a combination of input parameters with multiple values, special attention should be paid to the naming of output files. This is defined by the `"path-template"` field in the boutiques descriptors `"outputs"` section.
 
+Assuming each job produces one output file, then the output file name must be constructed in `"path-template"` in a such way that:
+- each job produces a unique output filename for a given combination of inputs. If two different jobs within a single execution workflow have the same output filename, then the second job that runs will overwrite the result of the first job, which is generally not the desired behaviour.
+- the total number of jobs that get executed must exactly match the number of output filename combinations. It typically means that it's not possible to give full control of the output filename to end users : settings such as `"path-template": "[OUTNAME]"` should then be avoided, in favor of some more "mechanical" naming.
 
+One way to achieve this is to build `"path-template"` as a combination of all input parameters that can take multiple independent values within a single execution workflow. The base name of an input file can be reused as a part of the output name, with some extra prefix and/or extensions stripping. For instance:
+```
+    "path-template": "output_[INPUT_FILE]_[PARAM1]_[PARAM2].out",
+    "path-template-stripped-extensions": [".in"],
+```
