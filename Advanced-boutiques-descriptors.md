@@ -5,9 +5,8 @@ The audience is assumed to already have successfully written and used basic bout
 
 ## Custom properties
 
-- `"vip:dot"`
-- `"vip:cross"`
-- `"vip:imagepath"`
+- `"vip:dot"` (array of strings): a list of input names that should be considered non-independent, such that if a workflow is launched with N>1 values on one of those inputs, then all other listed inputs must have N values as well, and there will a "dot product" combination of inputs, matching the Nth elements of each lists together, for a total N jobs running. The default behaviour, for inputs not listed in a `"vip:dot"` property, is to do a cross combination of all values, combining each element of one set with every element of the other sets.
+- `"vip:imagepath"` (string): path to the Singularity/Apptainer image of the container (sif or directory)
 - `"vip:listDir"`
 - `"vip:outDir"`
 - `"vip:iterator"`
