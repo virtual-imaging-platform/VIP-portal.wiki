@@ -5,11 +5,23 @@ The audience is assumed to already have successfully written and used basic bout
 
 ## Custom properties
 
-- `"vip:dot"` (array of strings): a list of input names that should be considered non-independent, such that if a workflow is launched with N>1 values on one of those inputs, then all other listed inputs must have N values as well, and there will a "dot product" combination of inputs, matching the Nth elements of each lists together, for a total N jobs running. The default behaviour, for inputs not listed in a `"vip:dot"` property, is to do a cross combination of all values, combining each element of one set with every element of the other sets.
+These optional VIP-specific properties in the "custom" section of the boutiques descriptor can be used to customize runtime behaviour.
+
+- `"vip:dot"` (array of strings): a list of input names that should be considered non-independent, such that if a workflow is launched with N>1 values on one of those inputs, then all other listed inputs must have N values as well, and there will a "dot product" combination of inputs, matching the Nth elements of each lists together, for a total N jobs running. The default behaviour, for inputs not listed in a `vip:dot` property, is to do a cross combination of all values, combining each element of one set with every element of the other sets.
+
 - `"vip:imagepath"` (string): path to the Singularity/Apptainer image of the container (sif or directory)
-- `"vip:listDir"`
-- `"vip:outDir"`
-- `"vip:iterator"`
+
+- `"vip:listDir"` (map of objects): a list of input names that can be interpreted as directory in addition to files.
+  The keys of the map are the input names, and the values are objects consisting of a single `patterns` key, containing an array of string.
+  When VIP launches an workflow, if a directory is provided instead of a file for an input listed by the present property, all files matching the pattern are passed as distinct inputs to the workflow.  
+  Example:
+  ```"vip:listDir":{"input1":{"patterns:["*.nii","*.nii.gz"]}}```  
+  In this example, if the input named `input1` is a directory, then all the files it contains that match `*.nii` or `*.nii.gz` will be used as inputs for the workflow.
+
+- `"vip:outDir"` (string): a string defining one or several levels of subdirectories that are automatically appended to the output directory of a workflow.
+  When this property is not set, the default behaviour of VIP is to create a timestamp-based subdirectory where outputs will be stored. This parameter can be explicitly set to empty to completely disable output directory auto-append, and write outputs directly to the results directory.
+
+- `"vip:iterator"` (array of strings): a list of input names (often just one) that are expected to be runtime "iterators". When a workflow is submitted, each iterator value N>0 is expanded into N values ranging from 0 to N-1.
 
 ## Outputs naming
 
