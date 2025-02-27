@@ -21,7 +21,7 @@ These optional VIP-specific properties in the "custom" section of the boutiques 
 - `"vip:outDir"` (string): a string defining one or several levels of subdirectories that are automatically appended to the output directory of a workflow.
   When this property is not set, the default behaviour of VIP is to create a timestamp-based subdirectory where outputs will be stored. This parameter can be explicitly set to empty to completely disable output directory auto-append, and write outputs directly to the results directory.
 
-- `"vip:iterator"` (array of strings): a list of input names (often just one) that are expected to be runtime "iterators". When a workflow is submitted, each iterator value N>0 is expanded into N values ranging from 0 to N-1.
+- `"vip:intIterator"` (array of strings): a list of input names (often just one) that are expected to be runtime "iterators". When a workflow is submitted, an iterator input must have a single value, and it must be a strictly positive integer. This integer N>0 is then expanded into N values ranging from 0 to N-1, which are passed as inputs to N jobs. This is useful for tasks that can be split into N parallel subtasks.
 
 ## Outputs naming
 
