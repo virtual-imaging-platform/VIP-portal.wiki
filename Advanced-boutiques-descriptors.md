@@ -11,17 +11,17 @@ These optional VIP-specific properties in the "custom" section of the boutiques 
 
 - `"vip:imagepath"` (string): path to the Singularity/Apptainer image of the container (sif or directory)
 
-- `"vip:listDir"` (map of objects): a list of input names that can be interpreted as directory in addition to files.
+- `"vip:directoryInputs"` (map of objects): a list of input names that can be interpreted as directory in addition to files.
   The keys of the map are the input names, and the values are objects consisting of a single `patterns` key, containing an array of string.
   When VIP launches an workflow, if a directory is provided instead of a file for an input listed by the present property, all files matching the pattern are passed as distinct inputs to the workflow.  
   Example:
-  ```"vip:listDir":{"input1":{"patterns:["*.nii","*.nii.gz"]}}```  
+  ```"vip:directoryInputs":{"input1":{"patterns:["*.nii","*.nii.gz"]}}```  
   In this example, if the input named `input1` is a directory, then all the files it contains that match `*.nii` or `*.nii.gz` will be used as inputs for the workflow.
 
-- `"vip:outDir"` (string): a string defining one or several levels of subdirectories that are automatically appended to the output directory of a workflow.
+- `"vip:resultsDirectorySuffix"` (string): a string defining one or several levels of subdirectories that are automatically appended to the results directory of a workflow.
   When this property is not set, the default behaviour of VIP is to create a timestamp-based subdirectory where outputs will be stored. This parameter can be explicitly set to empty to completely disable output directory auto-append, and write outputs directly to the results directory.
 
-- `"vip:intIterator"` (array of strings): a list of input names (often just one) that are expected to be runtime "iterators". When a workflow is submitted, an iterator input must have a single value, and it must be a strictly positive integer. This integer N>0 is then expanded into N values ranging from 0 to N-1, which are passed as inputs to N jobs. This is useful for tasks that can be split into N parallel subtasks.  
+- `"vip:intIteratorInputs"` (array of strings): a list of input names (often just one) that are expected to be runtime "iterators". When a workflow is submitted, an iterator input must have a single value, and it must be a strictly positive integer. This integer N>0 is then expanded into N values ranging from 0 to N-1, which are passed as inputs to N jobs. This is useful for tasks that can be split into N parallel subtasks.  
 The recommended boutiques configuration for an iterator input is: `"type":"String/Number" "integer":true, "minimum":1`.
 
 ## Outputs naming
