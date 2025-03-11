@@ -18,8 +18,10 @@ These optional VIP-specific properties in the "custom" section of the boutiques 
   ```"vip:directoryInputs":{"input1":{"patterns:["*.nii","*.nii.gz"]}}```  
   In this example, if the input named `input1` is a directory, then all the files it contains that match `*.nii` or `*.nii.gz` will be used as inputs for the workflow.
 
-- `"vip:resultsDirectorySuffix"` (string): a string defining one or several levels of subdirectories that are automatically appended to the results directory of a workflow.
-  When this property is not set, the default behaviour of VIP is to create a timestamp-based subdirectory where outputs will be stored. This parameter can be explicitly set to empty to completely disable output directory auto-append, and write outputs directly to the results directory.
+- `"vip:resultsDirectorySuffix"` (string): name of the subdirectory that is automatically appended to the results directory of a workflow.
+  When this property is not set, the default behaviour of VIP is to create a timestamp-based subdirectory where outputs will be stored. This parameter can be explicitly set to empty to completely disable output directory auto-append, and write outputs directly to the results directory. 
+  Example:
+  ```"vip:resultsDirectorySuffix":"mysubdir"```  
 
 - `"vip:intIteratorInputs"` (array of strings): a list of input names (often just one) that are expected to be runtime "iterators". When a workflow is submitted, an iterator input must have a single value, and it must be a strictly positive integer. This integer N>0 is then expanded into N values ranging from 0 to N-1, which are passed as inputs to N jobs. This is useful for tasks that can be split into N parallel subtasks.  
 The recommended boutiques configuration for an iterator input is: `"type":"String/Number" "integer":true, "minimum":1`.
