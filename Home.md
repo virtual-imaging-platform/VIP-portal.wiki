@@ -1,1 +1,11 @@
 Welcome to the VIP-portal wiki!
+
+# Documentation about application import (Boutiques, Docker, etc)
+
+- [[Packaging guide]]: Complete guide on the creation of a docker image adapted to a VIP application; on how to write the boutique file; with some examples.
+
+- [[Advanced boutiques descriptors]]: description of some VIP-specific feature that can be added in a boutiques file ("dot" combination, directory listing, int iterators, output directory name).
+
+# Other documentation
+
+- [[API authentication]]: explanation of the authentication methods currently supported in the VIP API, and how to configure them.
