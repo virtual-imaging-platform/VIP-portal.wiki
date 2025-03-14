@@ -6,6 +6,8 @@ Welcome to the VIP-portal wiki!
 
 - [[Advanced boutiques descriptors]]: description of some VIP-specific feature that can be added in a boutiques file ("dot" combination, directory listing, int iterators, output directory name).
 
+- [[Versioning]]: Specification of the version numbers of the boutiques application imported on VIP.
+
 # Other documentation
 
 - [[API authentication]]: explanation of the authentication methods currently supported in the VIP API, and how to configure them.
