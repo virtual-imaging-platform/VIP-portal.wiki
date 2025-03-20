@@ -1,18 +1,18 @@
-# Versionning
+# Versioning
 
-## Convention de nommage pour les versions des descripteurs Boutiques
+## Naming Convention for Boutiques Descriptor Versions
 
-Pour assurer une cohérence dans la gestion des versions des applications et de leurs descripteurs Boutiques, nous avons adopté la convention suivante :
+To ensure consistency in managing application versions and their Boutiques descriptors, we have adopted the following convention:
 
-- Le numéro de version de l'application reste inchangé.
-- Un suffixe est ajouté pour indiquer la version du descripteur Boutiques.
-- La première version du descripteur ne comporte pas de suffixe.
-- Les versions suivantes du descripteur sont incrémentées avec le suffixe "-1", "-2"... etc
+- The application version number remains unchanged.
+- A suffix is added to indicate the version of the Boutiques descriptor.
+- The first version of the descriptor has no suffix.
+- Subsequent versions of the descriptor are incremented with the suffix "-1", "-2", etc.
 
-### Exemple
+### Example
 
-Si l'application **Freesurfer** est en version "6.5", alors :
+If the **Freesurfer** application is version "6.5", then:
 
-- La première version du descripteur sera : "6.5"
-- Une mise à jour du descripteur sera : "6.5-1"
-- Une seconde mise à jour du descripteur sera : "6.5-2"
+- The first version of the descriptor will be: "6.5"
+- An updated descriptor version will be: "6.5-1"
+- A second descriptor update will be: "6.5-2"
