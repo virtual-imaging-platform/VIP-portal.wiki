@@ -7,13 +7,18 @@ The audience is assumed to already have successfully written and used basic bout
 
 These optional VIP-specific properties in the "custom" section of the boutiques descriptor can be used to customize runtime behaviour.
 
-- `"vip:dot"` (array of strings): a list of input IDs that should be considered non-independent, such that if a workflow is launched with N>1 values on one of those inputs, then all other listed inputs must have N values as well, and there will a "dot product" combination of inputs, matching the Nth element of each list together, for a total N tuples. The default behavior, for inputs not listed in a `vip:dot` property, is to do a cross combination of all values, combining each element of one set with every element of the other sets and, if a `vip:dot` is present, with every tuple of the "dot product".
+- `"vip:dot"` (array of strings): a list of input IDs whose values are to be combined one to one (as in a "dot product") matching the Nth element of each list together, for a total N tuples. This implies that (i) there are at least two input IDs listed and that (ii) if a workflow is launched with N>1 values on one of those IDs, then all other IDs listed must have N values as well. The default behavior, for inputs not listed in a `vip:dot` property, is to do a cross combination of all values, combining each element of one set with every element of the other sets and, if a `vip:dot` is present, with every tuple of the "dot product".
+  Example:
+  ```"vip:dot": ["seed","img_t1", "img_t2"]```  
 
 - `"vip:imagepath"` (string): path to the Singularity/Apptainer image of the container (sif or directory)
+  Example:
+  ```"vip:imagepath": "/vip/singularity/my_image_v1"```  
 
-- `"vip:directoryInputs"` (map of objects): a list of input IDs that can be interpreted as directory in addition to files.
+
+- `"vip:directoryInputs"` (map of objects): a list of (one or multiple) input IDs that can be interpreted as directory in addition to file (which is the default type).
   The keys of the map are the input IDs, and the values are objects consisting of a single `patterns` key, containing an array of string.
-  When VIP launches an workflow, if a directory is provided instead of a file for an input listed by the present property, all files matching one of the pattern are passed as distinct inputs to the workflow.  
+  When VIP launches a workflow, if a directory is provided instead of a file, all files matching one of the patterns are passed as distinct inputs to the workflow.  
   Example:
   ```"vip:directoryInputs":{"input1":{"patterns:["*.nii","*.nii.gz"]}}```  
   In this example, if the input named `input1` is a directory, then all the files it contains that match `*.nii` or `*.nii.gz` will be used as inputs for the workflow.
