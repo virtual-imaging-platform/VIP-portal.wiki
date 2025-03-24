@@ -7,11 +7,13 @@ The audience is assumed to already have successfully written and used basic bout
 
 These optional VIP-specific properties in the "custom" section of the boutiques descriptor can be used to customize runtime behaviour.
 
-- `"vip:dot"` (array of strings): a list of input IDs whose values are to be combined one to one (as in a "dot product") matching the Nth element of each list together, for a total N tuples. This implies that (i) there are at least two input IDs listed and that (ii) if a workflow is launched with N>1 values on one of those IDs, then all other IDs listed must have N values as well. The default behavior, for inputs not listed in a `vip:dot` property, is to do a cross combination of all values, combining each element of one set with every element of the other sets and, if a `vip:dot` is present, with every tuple of the "dot product".
+- `"vip:dot"` (array of strings): a list of input IDs whose values are to be combined one to one (as in a "dot product") matching the Nth element of each list together, for a total N tuples. This implies that (i) there are at least two input IDs listed and that (ii) if a workflow is launched with N>1 values on one of those IDs, then all other IDs listed must have N values as well.    
   Example:
-  ```"vip:dot": ["seed","img_t1", "img_t2"]```  
+  ```"vip:dot": ["seed","img", "mask"]```   
+  In this example, if the three IDs listed have each two values corresponding to (s1, s2), (i1, i2) and (m1, m2), they will be combined into (s1, i1, i1) and (s2, i2, m2).   
+  The default behavior, for inputs not listed in a `vip:dot` property, is to do a cross combination of all values, combining each element of one set with every element of the other sets and, if a `vip:dot` is present, with every tuple of the "dot product".
 
-- `"vip:imagepath"` (string): path to the Singularity/Apptainer image of the container (sif or directory)
+- `"vip:imagepath"` (string): path to the Singularity/Apptainer image of the container (sif or directory)   
   Example:
   ```"vip:imagepath": "/vip/singularity/my_image_v1"```  
 
