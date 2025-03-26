@@ -1,3 +1,14 @@
+# VIP-Portal
+
+## version 3.0
+
+- removed `keycloak.realm.url`, `keycloak.client.id` and `keycloak.client.secret`
+- new `vip-oidc.json` config file, see [[here|API authentication#vip-portal-configuration]] 
+- new `sma.enabled`  (default true)
+- new `moteur.rest.enabled` (default false)
+- new `moteur.rest.password`  (mandatory if and only if moteur.rest.enabled is true)
+
+
 # WorkflowsDb-Common
 
 ## version 2.0.0
