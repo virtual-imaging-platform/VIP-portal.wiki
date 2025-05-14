@@ -1,5 +1,11 @@
 # VIP-Portal
 
+## version 4.0
+
+- removed `boutiques.upload.repository`
+- removed `moteur.rest.enabled`, now always true
+- removed `moteurlite.enabled`, now always true
+
 ## version 3.0
 
 - removed `keycloak.realm.url`, `keycloak.client.id` and `keycloak.client.secret`
