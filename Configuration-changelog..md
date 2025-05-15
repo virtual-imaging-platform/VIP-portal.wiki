@@ -3,8 +3,12 @@
 ## version 4.0
 
 - removed `boutiques.upload.repository`
-- removed `moteur.rest.enabled`, now always true
-- removed `moteurlite.enabled`, now always true
+- removed `boutiques.upload.deleteFile`
+- removed `boutiques.application.requirements`
+- removed `boutiques.application.rootFolder`
+- removed `boutiques.application.class`
+- removed `moteur.rest.enabled`, now always on
+- removed `moteurlite.enabled`, now always on
 
 ## version 3.0
 
