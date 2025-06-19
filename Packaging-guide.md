@@ -39,6 +39,7 @@ Some recommendations for building the image:
 - Provide enough flexibility for runtime environments constraints (see also "General notes" above). Especially:
   - Create a non-root user to run your app within the container.
   - Use separate and configurable directories for inputs, outputs, and temporary files. They will be dynamically mounted at runtime (for instance `docker run -v host_input:/input -v host_output:/output`), and must be made configurable in the boutiques descriptor.
+  - Do not use the `/tmp` directory to install any program or dependency: this directory is overridden at runtime, it is usable for temporary writes, but any file placed under `/tmp/` in the Docker image won't be available.
   - `WORKDIR`, `USER`, `CMD` and `ENTRYPOINT` might all be overridden at runtime.
 - Once all dependencies have been installed, reduce the image size by purging any temporary installation file that is not needed at runtime (pip install --no-cache-dir, apt --no-install-recommends, rm -rf /var/lib/apt/lists/*, ...). This allows to deploy the image more efficiently to runtime environments.
 - Watch out for build reproducibility: it is recommended to freeze your dependencies when building the image (python requirements.txt, nodeJS package-lock.json, ...), so that future builds do not implicitly upgrade some dependencies, as this could lead to unexpected changes in your app behaviour.
