@@ -1,0 +1,1 @@
+- `ssh.publickey` from vip.conf is no longer used and needed
