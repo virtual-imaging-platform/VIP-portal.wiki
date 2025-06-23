@@ -9,6 +9,7 @@
 - removed `boutiques.application.class`
 - removed `moteur.rest.enabled`, now always on
 - removed `moteurlite.enabled`, now always on
+- removed `ssh.publickey`
 
 ## version 3.0
 
