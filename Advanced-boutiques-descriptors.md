@@ -21,14 +21,14 @@ These optional VIP-specific properties in the "custom" section of the boutiques 
   In this example, if the input named `input1` is a directory, then all the files it contains that match `*.nii` or `*.nii.gz` will be used as inputs for the workflow.
 
 - `"vip:resultsDirectorySuffix"` (string): name of the subdirectory that is automatically appended to the results directory of a workflow.
-  When this property is not set, the default behavior of VIP is to create a timestamp-based subdirectory where outputs will be stored. This parameter can be explicitly set to empty to completely disable output directory auto-append, and write outputs directly to the results directory. 
+  When this property is not set, the default behavior of VIP is to create a timestamp-based subdirectory where outputs will be stored. This parameter can be explicitly set to empty to completely disable output directory auto-append, and write outputs directly to the results directory.  
   Example:
-  ```"vip:resultsDirectorySuffix":"mysubdir"```  
+  ```"vip:resultsDirectorySuffix":"mysubdir"```
 
 - `"vip:intIteratorInputs"` (array of strings): a list of input IDs (often just one) that are expected to be runtime "iterators". When a workflow is submitted, an iterator input must have a single value, and it must be a strictly positive integer. This integer N>0 is then expanded into N values ranging from 0 to N-1, which are passed as inputs to N jobs. This is useful for tasks that can be split into N parallel subtasks.  
 The recommended boutiques configuration for an iterator input is: `"type":"String/Number" "integer":true, "minimum":1`.
 
-- `"vip:overriddenInputs"` (map of strings): a list of inputs IDs that should be invisible from the user, in VIP web UI launch form and API. The keys of the map must be the ID of another visible input, which will be used as the initial value for the hidden input. This can be combined with other custom properties to have several inputs available at runtime, all derived from a single user-visible input (for instance, an iterator count and a total value). 
+- `"vip:overriddenInputs"` (map of strings): a list of inputs IDs that should be invisible from the user, in VIP web UI launch form and API. The keys of the map must be the ID of another visible input, which will be used as the initial value for the hidden input. This can be combined with other custom properties to have several inputs available at runtime, all derived from a single user-visible input (for instance, an iterator count and a total value). Overridden inputs and their dependent inputs are assumed to be mandatory, there is no support for optional fields.  
   Example:
   ```"vip:overriddenInputs":{"myHiddenInput":"myVisibleInput"}```
 
