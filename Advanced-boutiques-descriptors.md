@@ -13,11 +13,6 @@ These optional VIP-specific properties in the "custom" section of the boutiques 
   In this example, if the three IDs listed have each two values corresponding to (s1, s2), (i1, i2) and (m1, m2), they will be combined into (s1, i1, i1) and (s2, i2, m2).   
   The default behavior, for inputs not listed in a `vip:dot` property, is to do a cross combination of all values, combining each element of one set with every element of the other sets and, if a `vip:dot` is present, with every tuple of the "dot product".
 
-- `"vip:imagepath"` (string): path to the Singularity/Apptainer image of the container (sif or directory)   
-  Example:
-  ```"vip:imagepath": "/vip/singularity/my_image_v1"```  
-
-
 - `"vip:directoryInputs"` (map of objects): a list of (one or multiple) input IDs that can be interpreted as directory in addition to file (which is the default type).
   The keys of the map are the input IDs, and the values are objects consisting of a single `patterns` key, containing an array of string.
   When VIP launches a workflow, if a directory is provided instead of a file, all files matching one of the patterns are passed as distinct inputs to the workflow.  
@@ -32,6 +27,10 @@ These optional VIP-specific properties in the "custom" section of the boutiques 
 
 - `"vip:intIteratorInputs"` (array of strings): a list of input IDs (often just one) that are expected to be runtime "iterators". When a workflow is submitted, an iterator input must have a single value, and it must be a strictly positive integer. This integer N>0 is then expanded into N values ranging from 0 to N-1, which are passed as inputs to N jobs. This is useful for tasks that can be split into N parallel subtasks.  
 The recommended boutiques configuration for an iterator input is: `"type":"String/Number" "integer":true, "minimum":1`.
+
+- `"vip:overriddenInputs"` (map of strings): a list of inputs IDs that should be invisible from the user, in VIP web UI launch form and API. The keys of the map must be the ID of another visible input, which will be used as the initial value for the hidden input. This can be combined with other custom properties to have several inputs available at runtime, all derived from a single user-visible input (for instance, an iterator count and a total value). 
+  Example:
+  ```"vip:overriddenInputs":{"myHiddenInput":"myVisibleInput"}```
 
 ## Outputs naming
 
