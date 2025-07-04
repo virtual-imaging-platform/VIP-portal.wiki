@@ -32,6 +32,8 @@ The recommended boutiques configuration for an iterator input is: `"type":"Strin
   Example:
   ```"vip:overriddenInputs":{"myHiddenInput":"myVisibleInput"}```
 
+- `"vip:altContainerOpts"` (array of strings): a list of app-specific runtime parameters to pass to the container system. These parameters are similar to those defined in the `"container-image.container-opts"` field of the boutiques descriptor, but they target the alternative runtime system: in practice, this field allows to define runtime options for `singularity` when the `"container-image.type"` field is `docker`, and vice-versa.
+
 ## Outputs naming
 
 When an app is suited to run multiple jobs within a single VIP execution workflow, for instance through a combination of input parameters with multiple values, special attention should be paid to the naming of output files. This is defined by the `"path-template"` field in the boutiques descriptors `"outputs"` section.
