@@ -20,9 +20,9 @@ These optional VIP-specific properties in the "custom" section of the boutiques 
   ```"vip:directoryInputs":{"input1":{"patterns:["*.nii","*.nii.gz"]}}```  
   In this example, if the input named `input1` is a directory, then all the files it contains that match `*.nii` or `*.nii.gz` will be used as inputs for the workflow.
 
-- `"vip:resultsDirectoryDefault"` (string): default value for the results directory of a workflow. If not specified, defaults to `/vip/Home`.
+- `"vip:resultsDirectoryDefault"` (string): default value for the results directory of a workflow. If not specified, it defaults to `/vip/Home`. This parameter is only relevant for executions launched from VIP web UI, executions launched from VIP API are responsible for setting the results directory explicitly.
 
-- `"vip:resultsDirectoryDescription` (string): user-visible description for the results directory field in the execution launch form.
+- `"vip:resultsDirectoryDescription` (string): user-visible description for the results directory field in the execution launch form. This parameter is only relevant for executions launched from VIP web UI.
 
 - `"vip:resultsDirectorySuffix"` (string): name of the subdirectory that is automatically appended to the results directory of a workflow.
   When this property is not set, the default behavior of VIP is to create a timestamp-based subdirectory where outputs will be stored. This parameter can be explicitly set to empty to completely disable output directory auto-append, and write outputs directly to the results directory.  
