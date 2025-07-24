@@ -8,6 +8,12 @@ Welcome to the VIP-portal wiki!
 
 - [[Versioning]]: Specification of the version numbers of the boutiques application imported on VIP.
 
+# Documentation about VIP-portal build and changelogs
+
+- [[Configuration changelog]]: new and removed configurations in VIP releases (all VIP platform project included)
+
+- [[Build documentation]]: Build and test documentation and tips
+
 # Other documentation
 
 - [[API authentication]]: explanation of the authentication methods currently supported in the VIP API, and how to configure them.
