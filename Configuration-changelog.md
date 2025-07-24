@@ -19,6 +19,11 @@
 - new `moteur.rest.enabled` (default false)
 - new `moteur.rest.password`  (mandatory if and only if moteur.rest.enabled is true)
 
+# GASW
+
+## version 4.1
+
+- new `source.script`
 
 # WorkflowsDb-Common
 
