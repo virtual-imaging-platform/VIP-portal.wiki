@@ -15,9 +15,9 @@ Welcome to the VIP-portal wiki!
 - [[Build documentation]]: Build and test documentation and tips
 
 # Documentation concerning certain applications available in VIP
-- [[GATE and merge]]: 
+- [[GATE and merge]] 
 
-- [[Coil Characterization]]:
+- [[Coil Characterization]]
 
 # Other documentation
 
