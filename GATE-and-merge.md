@@ -35,10 +35,10 @@ Click on the "GATE" icon in your Home tab. A new tab opens.
 
 ### Important Remarks
 
-Please note that in order for the parsing to be accurate, all input files (including your GateMaterials.db file) must be in a "data" folder, all macro files in a "mac" folder and all output files in a "output" folder, and all of these folders must be in the same parent folder from which GATE will be executed. Your macro files should therefore refer to the inputs as "data/..." to macros as "mac/..." and outputs as "output/..."
-If you have header-file inputs (e.g. hdr/img hdr/bin file "couples") the data file must have the same name as the header file (for ex: input1.hdr and input1.img)
-The initialization line "/gate/application/setTotalNumberOfPrimaries" must be present in the submitted macro file.
-Primary particle number must be an integer number. Formats like "20e9" are not supported.
+* Please note that in order for the parsing to be accurate, all input files (including your GateMaterials.db file) must be in a "data" folder, all macro files in a "mac" folder and all output files in a "output" folder, and all of these folders must be in the same parent folder from which GATE will be executed. Your macro files should therefore refer to the inputs as "data/..." to macros as "mac/..." and outputs as "output/..."
+* If you have header-file inputs (e.g. hdr/img hdr/bin file "couples") the data file must have the same name as the header file (for ex: input1.hdr and input1.img)
+* The initialization line "/gate/application/setTotalNumberOfPrimaries" must be present in the submitted macro file.
+* Primary particle number must be an integer number. Formats like "20e9" are not supported.
 
 ## Launching GATE_Merger
 
