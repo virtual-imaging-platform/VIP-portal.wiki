@@ -48,6 +48,20 @@ Other useful links:
 - Dockerfile reference documentation: https://docs.docker.com/reference/dockerfile/
 - [EUCAIM packaging guidelines](https://docs.google.com/document/d/14l7FlnE_0OfRmSNnuOoYrGPJ4D1rCgWQdUFfyc_l9t4/)
 
+### Docker Image Storage and Sharing
+
+To ensure smooth and reproducible deployment on our platform, we recommend that all Docker images are stored and shared through an image registry.
+
+**General Recommendation**: 
+whenever possible, please host images in a standard image registry (e.g., Docker Hub) or in your own private registry.
+
+**Public Images**: 
+if your image is publicly available (e.g., on Docker Hub), you only need to provide us with the image reference and version (e.g., dockerhubuser/imagename:tag), which should be present in the Boutiques descriptor.
+
+**Private Images**: 
+if your image is private and hosted in an image registry, you will need to share access credentials with us so that we can pull the image.
+If you do not have the possibility to host your private image in a registry by yourself, we can provide a local registry solution. This requires an agreement on access rights, security, and confidentiality measures before we accept and host the image. In such cases, the concerned parties must contact the VIP team to evaluate and define the appropriate process.
+
 ## Boutiques descriptor
 
 The boutiques descriptor is a JSON file defining the command line parameters of your application, as well as some properties (app name, version, author...). VIP uses this file to build a web UI allowing to upload inputs, run the app, and download outputs.
