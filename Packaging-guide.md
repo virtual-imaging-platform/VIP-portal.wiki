@@ -3,7 +3,7 @@
 This document describes how to package an application so that it can be imported into VIP.
 
 In order to submit a new application to the platform, you must provide [VIP support](mailto:vip-support@creatis.insa-lyon.fr) with at least:
-- a [Docker image](https://docs.docker.com/) packaged according to the instructions below. The image can be provided either as a link to an existing repository (Docker Hub, Zenodo, ...), or as a compressed tarball obtained from `docker save ... | gzip > file.tgz`.
+- a [Docker image](https://docs.docker.com/) hosted in a standard image registry (e.g., Docker Hub) or in your own private registry. When possible, we recommend you also provide the Dockerfile along with the image
 - a [boutiques descriptor](https://github.com/boutiques/boutiques) defining the command line parameters of your application.
 - a set of input files suitable for a test run. You are responsible for ensuring that all provided input files have been legally allowed to be used in this context, and are properly anonymized. You can contact [VIP support](mailto:vip-support@creatis.insa-lyon.fr) for any question regarding data usage.
 
