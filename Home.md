@@ -8,6 +8,8 @@ Welcome to the VIP-portal wiki!
 
 - [[Versioning]]: Specification of the version numbers of the boutiques application imported on VIP.
 
+- [[Converting docker images to apptainer]]: Guidelines and advices on how to convert Docker images to the Apptainer format
+
 # Documentation about VIP-portal build and changelogs
 
 - [[Configuration changelog]]: new and removed configurations in VIP releases (all VIP platform project included)
