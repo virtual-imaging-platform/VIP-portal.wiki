@@ -24,3 +24,5 @@ Welcome to the VIP-portal wiki!
 # Other documentation
 
 - [[API authentication]]: explanation of the authentication methods currently supported in the VIP API, and how to configure them.
+
+- [[External platform]]: documentation about external platforms compatible with VIP and how to use them (Girder, Shanoir).
