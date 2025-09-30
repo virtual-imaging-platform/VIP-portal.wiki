@@ -75,8 +75,8 @@ The format for output folder is simpler.
 
 # File transfers
 
-In some case, if:
-- the VIP execution resource is known in advanced
+In some cases, if:
+- the VIP execution resource is known in advance
 - there is a storage directly accessible from it
 
 Then inputs and outputs can be specified with this format:
