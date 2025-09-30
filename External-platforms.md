@@ -40,6 +40,56 @@ where `xxxxxxxx` is the girder id (sha1) of the desired file or folder.
 
 # Shanoir
 
+### VIP Configuration
 
+To use an existing girder platform as an external platform, a VIP admin must declare it in VIP (in database). This requires:
+- a unique prefix (like `awesommeShanoir`)
+- some Shanoir URLs (download and upload)
+- the associated Keycloak URL.
+
+In most cases, the executions will be launched from a Shanoir portal, which requires:
+- that the Shanoir URL must be declared in the VIP's CORS configuration
+- that the associated keycloak must be declared in VIP configuration as an authentication method.
+
+Also:
+- a special "service" account must exist in keycloak to allow Shanoir to request VIP in its behalf and get the status of the running executions. This account must have the "SERVICE" role and a VIP account with the same email must exist in VIP.
+
+### User configuration
+
+No specific configuration is necessary for an user to use a configured Shanoir instance.
+It just needs to have a VIP account with the same email address as in Shanoir.
+
+### Usage
+
+If well configured, an user can use shanoir ressources as inputs and through the VIP REST API using this format:
+
+```
+"fileInput": "awesommeShanoir:filename.txt?resourceId=zzzzzz&format=dcm&converterId=4&clientId=shanoir-ng-front&&token=xxxx&refreshToken=yyyyy"
+```
+
+The format for output folder is simpler.
+
+```
+"resultsLocation": "awesommeShanoir:shanoirUploadId?&type=File&clientId=shanoir-ng-front&&token=xxxx&refreshToken=yyyyy"
+```
 
 # File transfers
+
+In some case, if:
+- the VIP execution resource is known in advanced
+- there is a storage directly accessible from it
+
+Then inputs and outputs can be specified with this format:
+
+```
+"fileInput" : "file:/path/to/afile.txt"
+```
+
+```
+"resultsLocation": "file:/path/to/a/folder"
+```
+
+
+
+
+
