@@ -90,7 +90,7 @@ Then inputs and outputs can be specified with this format:
 ```
 ---
 
-### Connecting a Docker Container to Shanoir
+# Connecting a Docker Container to Shanoir
 
 #### 1. Create the `vip-oidc.json` File in `/vip/.vip`
 
