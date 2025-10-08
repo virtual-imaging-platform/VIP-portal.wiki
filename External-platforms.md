@@ -88,6 +88,93 @@ Then inputs and outputs can be specified with this format:
 ```
 "resultsLocation": "file:/path/to/a/folder"
 ```
+---
+
+### Connecting a Docker Container to Shanoir
+
+#### 1. Create the `vip-oidc.json` File in `/vip/.vip`
+
+1. Log in as the vip user:
+
+   ```bash
+   sudo su - vip
+   ```
+
+2. Create the file `/vip/.vip/vip-oidc.json`
+
+3. Fill it using the following template:
+
+   ```json
+   {
+     "servers": [
+       {
+         "url": "https://prod.fr"
+       },
+       {
+         "url": "https://qualif.fr"
+       }
+     ]
+   }
+   ```
+
+   Replace the URLs with the instance you wish to connect to.
+
+
+#### 2. Configure Keycloak
+
+1. Open the configuration file:
+
+   ```bash
+   vi /vip/.vip/vip.conf
+   ```
+
+2. Scroll to the bottom of the file and locate the variable `keycloak.active`
+
+3. Change its value from `False` to `True`
+
+
+#### 3. Insert Instance Information into the Database
+
+1. Connect to the VIP database:
+
+   ```bash
+   ./mariadb/bin/mariadb vip
+   ```
+
+2. Replace the variables in the VALUES section below and run this SQL query to insert the Shanoir instance configuration:
+
+   ```sql
+   INSERT INTO VIPExternalPlatforms
+       (identifier, type, description, url, upload_url, keycloak_client_id, refresh_token_url)
+       VALUES
+       ('identifier', 'type', 'description',
+        'url', 'upload_url', 'keycloak_client_id',
+        'refresh_token_url')
+       ON DUPLICATE KEY UPDATE
+       type = VALUES(type),
+       description = VALUES(description),
+       url = VALUES(url),
+       upload_url = VALUES(upload_url),
+       keycloak_client_id = VALUES(keycloak_client_id),
+       refresh_token_url = VALUES(refresh_token_url);
+   ```
+
+For example : 
+
+| Field                | Value                      |
+| -------------------- | -------------------------- |
+| `identifier`         | `qualif`                   |
+| `type`               | `SHANOIR`                  |
+| `description`        | `Shanoir qualification`    |
+| `url`                | `https://qualif.fr`        |
+| `upload_url`         | `https://upload-qualif.fr` |
+| `keycloak_client_id` | `uploader`                 |
+| `refresh_token_url`  | `https://qualif.fr/token`  |
+
+
+#### 4. Create an Account on VIP
+
+* Create your account on VIP using the same email address as the one used in Keycloak/Shanoir.
 
 
 
