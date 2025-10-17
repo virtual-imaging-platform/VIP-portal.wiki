@@ -59,7 +59,7 @@ whenever possible, please host images in a standard image registry (e.g., Docker
 if your image is publicly available (e.g., on Docker Hub), you only need to provide us with the image reference and version (e.g., dockerhubuser/imagename:tag), which should be present in the Boutiques descriptor.
 
 **Private Images**: 
-if your image is private and hosted in an image registry, you will need to share access credentials with us so that we can pull the image.
+if your image is private and hosted in an image registry, in addition to the image reference and version (e.g., privatehub/imagename:tag), you will need to share access credentials with us so that we can pull the image.
 If you do not have the possibility to host your private image in a registry by yourself, we can provide a local registry solution. This requires an agreement on access rights, security, and confidentiality measures before we accept and host the image. In such cases, the concerned parties must contact the VIP team to evaluate and define the appropriate process.
 
 ## Boutiques descriptor
