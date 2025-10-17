@@ -50,7 +50,7 @@ Other useful links:
 
 ### Docker Image Storage and Sharing
 
-To ensure smooth and reproducible deployment on our platform, we recommend that all Docker images are stored and shared through an image registry.
+To ensure smooth and reproducible deployment on our platform, we recommend that all Docker images are stored and shared through an image registry. All **images must be clearly tagged with their version number** (note that "latest" tag is not allowed).
 
 **General Recommendation**: 
 whenever possible, please host images in a standard image registry (e.g., Docker Hub) or in your own private registry.
