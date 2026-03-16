@@ -51,3 +51,20 @@ One way to achieve this is to build `"path-template"` as a combination of all in
     "path-template": "output_[INPUT_FILE]_[PARAM1]_[PARAM2].out",
     "path-template-stripped-extensions": [".in"],
 ```
+This parameter also supports uploading outputs from sub-directories : 
+```
+    "path-template":"subdir/res_[NAME].txt"
+```
+
+Using `"path-template"`, it is also possible to select folders as `"output-files"`, in which case all of the files under this folder (including sub-folders) will be uploaded. 
+In order to do this, the `"path-template"` parameter must be specified with the name of the folder to upload as value : 
+```
+    "path-template":"folderName"
+```
+As of now this functionality only works for local and girder executions. 
+Be aware that if the folder or files with the same name already exist at the chosen path, VIP will fail and return an error with local execution.
+
+
+VIP client API supports multiple `"output_dir"`, which are added in the `"resultsLocation"` array in REST API JSON.
+This allows results to be dispatched in different folders when using dot product.
+
