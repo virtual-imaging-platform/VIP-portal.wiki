@@ -23,8 +23,11 @@ One way to achieve this is to build `"path-template"` as a combination of all in
 Each execution takes a special parameter that determines where the results will be written.
 It will be required in the portal (`"results directory"` parameter) or through the API (`"resultsLocation"` field).
 
+By default, VIP will create a timestamp-based subdirectory where outputs will be stored.
+This can be customized through the `"vip:resultsDirectorySuffix"` custom boutiques property (see [[Advanced boutiques descriptors]]).
+
 In most cases, an execution will take a single "results location" value and all the results produced will be copied in it.
-However, if an application has a "dot" combination, it is possible to give several "results location" values, exactly the same number as the number of tuples of the dot inputs.
+However, if an application has a "dot" combination (see [[Advanced boutiques descriptors]]), it is possible to give several "results location" values, exactly the same number as the number of tuples of the dot inputs.
 
 ## Files in sub-directory support
 
