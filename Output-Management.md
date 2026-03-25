@@ -39,7 +39,7 @@ The `"path-template"` parameter also supports uploading outputs from (and to) su
 This will also put the file in a sub-directory with the same name on the desired results location selected.
 The target sub-directory is created if is does not exist.
 
-## directory support
+## Directory support
 
 Using `"path-template"`, it is also possible to select folders as `"output-files"`, in which case all of the files under this folder (including sub-folders) will be uploaded. 
 In order to do this, the `"path-template"` parameter must be specified with the name of the folder to upload as value : 
