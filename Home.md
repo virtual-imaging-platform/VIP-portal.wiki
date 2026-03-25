@@ -4,6 +4,8 @@ Welcome to the VIP-portal wiki!
 
 - [[Packaging guide]]: Complete guide on the creation of a docker image adapted to a VIP application; on how to write the boutique file; with some examples.
 
+- [[Output Management]]: Details the possibilities about the outputs of application (results location, directory support)
+
 - [[Advanced boutiques descriptors]]: description of some VIP-specific feature that can be added in a boutiques file ("dot" combination, directory listing, int iterators, output directory name).
 
 - [[Versioning]]: Specification of the version numbers of the boutiques application imported on VIP.
