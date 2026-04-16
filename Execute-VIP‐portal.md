@@ -7,7 +7,7 @@ build and deploy the VIP Portal application using Docker and Maven
 Use Maven to build the project and generate the .war file:
 `mvn clean install `
 
-# To skipp tests
+## # To skipp tests
 `mvn clean install -DskipTests`
 
 3. Copy the WAR File to the Container
