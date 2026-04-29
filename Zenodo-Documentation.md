@@ -1,4 +1,4 @@
-##Overview
+## Overview
 
 The [Complementary Tools](https://github.com/virtual-imaging-platform/Complementary-tools) project enables a seamless bridge between the Virtual Imaging Platform (VIP) and Zenodo. This integration ensures that scientific computations are not just performed, but also preserved and made reproducible for the entire community.
 LInk to the project: https://github.com/virtual-imaging-platform/Complementary-tools
@@ -15,7 +15,7 @@ LInk to the project: https://github.com/virtual-imaging-platform/Complementary-t
 
     More info: [Zenodo Documentation](https://help.zenodo.org/)
 
-##VIP + Zenodo: The Publication Workflow
+## VIP + Zenodo: The Publication Workflow
 
 When a computation is finished on VIP, it can be archived on Zenodo. This process:
 
@@ -25,7 +25,7 @@ When a computation is finished on VIP, it can be archived on Zenodo. This proces
 
     Ensures Reproducibility by providing everything needed to rerun the experiment.
 
-##The Replayer: Rerun any Execution
+## The Replayer: Rerun any Execution
 
 The Replayer is the core tool for users. It allows you to take an execution archived on Zenodo and "replay" it on the VIP platform to verify or extend results
 Prerequisites
@@ -36,7 +36,7 @@ Prerequisites
 
     Python Environment: Install dependencies from the repository.
 
-##How to use the Replayer
+## How to use the Replayer
 
 You can find detailed technical scenarios and step-by-step guides here:
 [Detailed Reproducibility Scenarios](https://github.com/virtual-imaging-platform/VIP-portal/blob/master/vip-application/src/main/resources/repro_vip.md)
