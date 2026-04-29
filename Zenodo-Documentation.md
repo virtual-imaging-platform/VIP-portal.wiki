@@ -1,42 +1,30 @@
-## Overview
+Overview
 
-The [Complementary Tools](https://github.com/virtual-imaging-platform/Complementary-tools) project enables a seamless bridge between the Virtual Imaging Platform (VIP) and Zenodo. This integration ensures that scientific computations are not just performed, but also preserved and made reproducible for the entire community.
-LInk to the project: https://github.com/virtual-imaging-platform/Complementary-tools
+Zenodo is an open-access research data repository. It allows researchers to:
 
-## What is Zenodo?
+Deposit and preserve research outputs (data, software, reports).
+Obtain a DOI (Digital Object Identifier) to make results citable.
+Share findings under open or restricted licenses.
 
-[Zenodo](https://zenodo.org/) is an open-access research data repository. It allows researchers to:
+More information: [Zenodo Documentation](https://help.zenodo.org/)
 
-    Deposit and preserve research outputs (data, software, reports).
+VIP + Zenodo: The Publication Workflow
 
-    Get a DOI (Digital Object Identifier) to make results citeable.
+When a computation is completed on Virtual Imaging Platform, it can be archived on Zenodo. This process:
 
-    Share findings under open or restricted licenses.
+Packages raw results and execution provenance.
+Attaches metadata (title, authors, description, etc.).
+Ensures reproducibility by providing everything needed to rerun the experiment.
+The Replayer: Rerun Any Execution
 
-    More info: [Zenodo Documentation](https://help.zenodo.org/)
+The Replayer is the core tool for users. It allows an execution archived on Zenodo to be replayed on the Virtual Imaging Platform in order to verify or extend the results.
 
-## VIP + Zenodo: The Publication Workflow
-
-When a computation is finished on VIP, it can be archived on Zenodo. This process:
-
-    Packages raw results and execution provenance.
-
-    Attaches Metadata (Title, Authors, Description,...)
-
-    Ensures Reproducibility by providing everything needed to rerun the experiment.
-
-## The Replayer: Rerun any Execution
-
-The Replayer is the core tool for users. It allows you to take an execution archived on Zenodo and "replay" it on the VIP platform to verify or extend results
 Prerequisites
-    VIP API Key: Required to interact with the platform.
+VIP API Key: Required to interact with the platform.
+Girder API Key: Required only if the original data is stored on a Girder server.
+Python Environment: Install the required dependencies from the repository.
+How to Use the Replayer
 
-    Girder API Key: Required only if the original data is stored on a Girder server.
+Detailed technical scenarios and step-by-step guides are available here:
 
-    Python Environment: Install dependencies from the repository.
-
-## How to use the Replayer
-You can find detailed technical scenarios and step-by-step guides here:
 [Detailed Reproducibility Scenarios](https://github.com/virtual-imaging-platform/VIP-portal/blob/master/vip-application/src/main/resources/repro_vip.md)
-
-
