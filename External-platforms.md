@@ -19,7 +19,14 @@ To use an existing girder platform as an external platform, a VIP admin must dec
 - a unique prefix (like `awesommeGirder`)
 - the girder platform URL
 
+Example:
+
+```
+insert into VIPExternalPlatforms(identifier , type, url ) values ('girder', 'GIRDER', 'http://192.168.122.27:8081');
+```
+
 Note that a VIP plugin for Girder exists. In this case, the Girder platform must also be declared in the VIP CORS configuration.
+
 
 ### User configuration
 
