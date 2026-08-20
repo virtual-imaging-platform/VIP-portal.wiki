@@ -2,7 +2,7 @@ Welcome to the VIP-portal wiki!
 
 # Documentation about VIP usage
 
-- [[User level]]: About the "Beginner" and "Advanced" roles.
+- [[User levels]]: About the "Beginner" and "Advanced" roles.
 
 # Documentation about application import (Boutiques, Docker, etc)
 
