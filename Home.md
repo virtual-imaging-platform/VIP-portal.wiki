@@ -1,5 +1,9 @@
 Welcome to the VIP-portal wiki!
 
+# Documentation about VIP usage
+
+- [[User level]]: About the "Beginner" and "Advanced" roles.
+
 # Documentation about application import (Boutiques, Docker, etc)
 
 - [[Packaging guide]]: Complete guide on the creation of a docker image adapted to a VIP application; on how to write the boutique file; with some examples.
