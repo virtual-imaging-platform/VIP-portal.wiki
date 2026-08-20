@@ -1,6 +1,6 @@
 Welcome to the VIP-portal wiki!
 
-# Documentation about VIP usage
+# Documentation about VIP usage
 
 - [[User level]]: About the "Beginner" and "Advanced" roles.
 
